@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>초롱이 테슬라 연결</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; background: #f6f7f9; color: #111; margin: 0; padding: 28px 20px; text-align: center; }
+    .card { max-width: 440px; margin: 32px auto; background: #fff; border-radius: 18px; padding: 28px 22px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+    h1 { font-size: 22px; margin: 0 0 12px; }
+    p { font-size: 15px; color: #444; line-height: 1.5; margin: 0 0 20px; }
+    button { width: 100%; padding: 18px; font-size: 19px; font-weight: 700; color: #fff; background: #16a34a; border: none; border-radius: 14px; cursor: pointer; }
+    button:active { background: #15803d; }
+    #status { margin-top: 14px; font-size: 16px; font-weight: 700; color: #16a34a; min-height: 24px; }
+    textarea { width: 100%; box-sizing: border-box; margin-top: 16px; height: 96px; font-size: 12px; padding: 10px; border: 1px solid #d1d5db; border-radius: 10px; background: #f9fafb; color: #374151; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>테슬라 인증 코드 준비 완료</h1>
+    <p>아래 초록색 버튼을 누른 뒤,<br/>초롱이 채팅창에 <b>붙여넣기</b>해서 보내 주세요.</p>
+    <button id="copyBtn" type="button">인증 코드 복사하기</button>
+    <div id="status"></div>
+    <textarea id="urlBox" readonly></textarea>
+  </div>
+  <script>
+    const fullUrl = window.location.href;
+    const box = document.getElementById('urlBox');
+    const status = document.getElementById('status');
+    box.value = fullUrl;
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(fullUrl);
+        status.textContent = '복사 완료! 이제 초롱이 채팅창에 붙여넣기 해 주세요.';
+      } catch (e) {
+        box.focus();
+        box.select();
+        box.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        status.textContent = '복사 완료! 이제 초롱이 채팅창에 붙여넣기 해 주세요.';
+      }
+    });
+  </script>
+</body>
+</html>
